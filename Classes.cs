@@ -66,15 +66,13 @@ public class Art
         set { _discription = value; }
     }
 
-    public Art(string name, string author, int year)
-    {
+    public Art(string name, string author, int year) {
         Name = name;
         Author = author;
         Year = year;
     }
 
-    public void Print()
-    {
+    public void Print() {
         Console.WriteLine("-------------------");
         Console.WriteLine($"{Name} от {Author} ({Year})");
         Console.WriteLine($"Расположено {Place}");
@@ -82,8 +80,7 @@ public class Art
         Console.WriteLine();
     }
 
-    public void ChangePlace(string place)
-    {
+    public void ChangePlace(string place) {
         Place = place;
     }
 
@@ -129,19 +126,15 @@ public class Gallery
         }
     }
 
-    public Art? FindArtByName(string name)
-    {
-        if (string.IsNullOrWhiteSpace(name))
-        {
+    public Art? FindArtByName(string name) {
+        if (string.IsNullOrWhiteSpace(name)) {
             return null;
         }
 
         string searchName = name.Trim();
 
-        foreach (Art art in _art_gallery)
-        {
-            if (string.Equals(art.Name, searchName, StringComparison.OrdinalIgnoreCase))
-            {
+        foreach (Art art in _art_gallery) {
+            if (string.Equals(art.Name, searchName, StringComparison.OrdinalIgnoreCase)) {
                 return art;
             }
         }
@@ -185,3 +178,4 @@ public class Gallery
         return added;
     }
 }
+
