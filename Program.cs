@@ -140,3 +140,16 @@ Console.WriteLine("4. отказ повтора: " + auction.SellArt(art1, 7000)
 Console.WriteLine();
 Console.WriteLine("проверка галереи после торгов:");
 gallery.PrintAllArts();
+
+Console.WriteLine("5. повторный старт (уже на торгах): " + auction.AddLot(art1, 6000, vistavka));   // False
+Console.WriteLine("6. продажа дешевле старта: " + auction.SellArt(art1, 3000));                    // False
+Console.WriteLine("7. отмена проданного лота: " + auction.CancelLot(art1));                        // False
+
+Console.WriteLine("8. старт второго лота: " + auction.AddLot(art3, 2000, vistavka));               // True
+Console.WriteLine("9. отмена открытого лота: " + auction.CancelLot(art3));                         // True
+Console.WriteLine("10. отмена ещё раз: " + auction.CancelLot(art3));                               // False
+Console.WriteLine("11. старт после отмены: " + auction.AddLot(art3, 2500, vistavka));              // True
+
+Console.WriteLine();
+Console.WriteLine("лоты аукциона:");
+auction.PrintLots();
